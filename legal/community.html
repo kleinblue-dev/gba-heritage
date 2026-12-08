@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f4e4a">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="湾区非遗社区规范：鼓励与禁止的内容、内容审核机制、举报与申诉、非遗表述与图片版权边界、未成年人保护。">
+  <title>社区规范 · 湾区非遗</title>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{
+      --primary:#1f4e4a;--primary-deep:#163d39;--primary-mid:#2d665f;--primary-soft:#e4efeb;
+      --accent:#a0522d;--accent-deep:#7f3f23;--accent-soft:#f3e6dc;
+      --bg:#faf7f2;--card:#ffffff;--ink:#193431;--ink-soft:#344d49;
+      --muted:#7b8681;--line:#eee8df;
+      --shadow-md:0 9px 28px rgba(31,78,74,.075);--shadow-lg:0 20px 48px rgba(25,52,49,.14);
+      --radius-lg:22px;--radius-card:16px;
+      --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+      --font-display:"Songti SC","STSong","Noto Serif CJK SC","Songti TC",SimSun,serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{margin:0;min-height:100%;color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.78;
+      background-color:#e7e0d5;
+      background-image:radial-gradient(circle at 15% 12%,rgba(31,78,74,.12),transparent 30%),radial-gradient(circle at 86% 85%,rgba(160,82,45,.10),transparent 28%),linear-gradient(145deg,#eee8de 0%,#e3dbd0 100%);
+      background-attachment:fixed;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    a{color:var(--primary-mid)}
+    a:hover{color:var(--accent-deep)}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .skip-link{position:absolute;left:-9999px;top:0;padding:10px 16px;background:var(--primary);color:#fff;z-index:9;text-decoration:none}
+    .skip-link:focus{left:12px;top:12px}
+    .wrap{max-width:840px;margin:0 auto;padding:28px 20px 56px}
+    .doc-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--primary-deep)}
+    .brand__mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-family:var(--font-display);font-size:20px;box-shadow:var(--shadow-md)}
+    .brand__name{display:flex;flex-direction:column;font-family:var(--font-display);font-size:17px;letter-spacing:.08em}
+    .brand__sub{font-family:var(--font-sans);font-size:9px;letter-spacing:.18em;color:var(--muted);margin-top:1px}
+    .doc-nav{display:flex;flex-wrap:wrap;gap:6px}
+    .doc-nav a{padding:7px 12px;border-radius:999px;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid transparent}
+    .doc-nav a:hover{background:var(--primary-soft);color:var(--primary-deep)}
+    .doc-nav a[aria-current="page"]{background:var(--primary);color:#fff}
+    .doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:clamp(22px,5vw,48px)}
+    .eyebrow{margin:0 0 6px;font-size:11px;letter-spacing:.22em;color:var(--accent)}
+    h1{margin:0 0 10px;font-family:var(--font-display);font-size:clamp(26px,4.6vw,36px);line-height:1.3;color:var(--primary-deep);letter-spacing:.03em}
+    .meta{margin:0;color:var(--muted);font-size:13px}
+    .notice{margin:22px 0 4px;padding:13px 15px;border-radius:var(--radius-card);background:var(--accent-soft);border:1px solid rgba(160,82,45,.22);color:var(--accent-deep);font-size:13px;line-height:1.7}
+    h2{margin:34px 0 10px;font-family:var(--font-display);font-size:19px;color:var(--primary);letter-spacing:.02em}
+    h3{margin:20px 0 6px;font-size:15px;color:var(--ink)}
+    p{margin:0 0 10px}
+    ul{margin:0 0 12px;padding-left:1.25em}
+    li{margin:0 0 6px}
+    li::marker{color:var(--accent)}
+    .table-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:var(--radius-card)}
+    table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;line-height:1.6}
+    th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:var(--bg);color:var(--primary-deep);font-weight:600;white-space:nowrap}
+    tr:last-child td{border-bottom:0}
+    .doc-foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    .doc-foot p{margin:0 0 6px}
+    .back-home{display:inline-flex;align-items:center;gap:6px;margin-top:24px;padding:10px 18px;border-radius:999px;background:var(--primary);color:#fff;text-decoration:none;font-size:14px;box-shadow:var(--shadow-md)}
+    .back-home:hover{background:var(--primary-deep);color:#fff}
+    @media (max-width:560px){.wrap{padding:18px 12px 40px}.doc{padding:22px 16px;border-radius:18px}.doc-head{gap:10px}.brand__name{font-size:16px}}
+    @media print{body{background:#fff}.doc{box-shadow:none;border:0;padding:0}.doc-nav,.back-home,.skip-link{display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="wrap">
+    <header class="doc-head">
+      <a class="brand" href="../index.html" aria-label="湾区非遗首页">
+        <span class="brand__mark" aria-hidden="true">湾</span>
+        <span class="brand__name">湾区非遗<span class="brand__sub">GREATER BAY AREA · HERITAGE</span></span>
+      </a>
+      <nav class="doc-nav" aria-label="法律文档">
+        <a href="./privacy.html">隐私政策</a>
+        <a href="./terms.html">用户协议</a>
+        <a href="./community.html" aria-current="page">社区规范</a>
+      </nav>
+    </header>
+
+    <main id="main" class="doc">
+      <p class="eyebrow">LEGAL · COMMUNITY</p>
+      <h1>社区规范</h1>
+      <p class="meta">生效日期：2026 年 11 月 3 日 · 最近更新：2026 年 11 月 3 日 · 版本：v1.0（适用于湾区非遗 v4.0）</p>
+
+      <div class="notice" role="note">
+        <strong>说明：</strong>本页是湾区非遗社区的内容规则与处置流程说明，属于《用户协议》的组成部分。举报与申诉统一入口以平台内「举报」按钮与【联系邮箱】为准；上线前须由运营主体确认【联系邮箱】并配备审核值班人员。
+      </div>
+
+      <h2>一、社区定位</h2>
+      <p>湾区非遗社区希望成为"手艺人的日常现场"：记录一次练习、分享一件不完美的小作品、讲清一门手艺的做法与来处。我们尊重非遗项目所在社区与传承人，鼓励真实、具体、有出处的记录，反对猎奇、虚构与消费式包装。</p>
+
+      <h2>二、我们鼓励的内容</h2>
+      <ul>
+        <li>真实的非遗项目记录、工序、工具、材料与地方知识；</li>
+        <li>手作过程、练习记录、失败与改进的经验分享；</li>
+        <li>经过核实、注明出处与授权情况的图文内容；</li>
+        <li>面向新手的入门经验、体验活动记录与城市文化观察；</li>
+        <li>对内容与产品的建设性讨论、纠错与补充。</li>
+      </ul>
+
+      <h2>三、禁止的内容</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>类别</th><th>具体表现（包括但不限于）</th></tr></thead>
+          <tbody>
+            <tr><td>违法违规</td><td>违反宪法与法律法规、危害国家安全与社会稳定、宣扬恐怖主义与极端主义、煽动民族仇恨或地域歧视、传播邪教与封建迷信</td></tr>
+            <tr><td>色情低俗</td><td>淫秽色情、露骨性暗示、低俗擦边、未成年人色情内容</td></tr>
+            <tr><td>暴力血腥</td><td>血腥虐待、暴力教唆、自残自杀诱导、危险行为示范</td></tr>
+            <tr><td>赌博诈骗</td><td>赌博、传销、诈骗、虚假中奖、非法集资、非法借贷</td></tr>
+            <tr><td>广告引流</td><td>无授权商业推广、二维码/微信号导流、刷单刷量、恶意营销</td></tr>
+            <tr><td>侵权假冒</td><td>盗用他人作品或图片、假冒品牌、销售侵权或违禁商品、侵犯他人肖像与隐私</td></tr>
+            <tr><td>虚假非遗表述</td><td>虚构传承人身份或官方背书、伪造名录级别与授牌、把商业产品冒充非遗认定成果</td></tr>
+            <tr><td>人身攻击</td><td>辱骂、骚扰、人肉搜索、恶意曝光他人信息、群体攻击</td></tr>
+            <tr><td>未成年人伤害</td><td>泄露未成年人隐私、诱导未成年人消费或线下见面、其他损害未成年人权益的内容</td></tr>
+            <tr><td>其他</td><td>违反公序良俗、扰乱社区秩序、恶意刷屏或发布与社区主题无关的垃圾内容</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>四、非遗表述与图片版权边界</h2>
+      <ul>
+        <li><strong>不虚构官方背书：</strong>平台与创作者不得自称"官方指定""官方认证平台"，不得使用国家机关、非遗保护机构的名义或标识进行宣传；</li>
+        <li><strong>项目与名录表述以官方公开资料为准：</strong>涉及非遗项目名称、级别、保护单位、代表性传承人的表述，应注明来源并保持与官方公开信息一致；无法核实的，应标注"待核实"或删除；</li>
+        <li><strong>尊重传承人：</strong>未经本人同意，不得使用其姓名、肖像、声音进行商业宣传；不得虚构其身份或合作关系；</li>
+        <li><strong>图片版权：</strong>仅上传本人拍摄、拥有授权或明确许可的图片；使用第三方图片须保留许可证据并按许可要求署名；平台演示内容中的示意图（如 Pexels 等开放图库素材）仅作示意，不声称是当地纪实影像；</li>
+        <li><strong>署名与来源：</strong>转载、引用资料时应注明作者、来源与许可方式；权利人要求下架的，我们核实后及时处理；</li>
+        <li><strong>字体与素材：</strong>不得上传未获授权的商业字体、音乐、视频素材。</li>
+      </ul>
+
+      <h2>五、内容审核机制</h2>
+      <ul>
+        <li><strong>先审后发：</strong>帖子、评论、作品提交后进入待审核状态，仅作者本人可见；审核通过后公开，未通过时作者可在"我的内容"中看到驳回理由；</li>
+        <li><strong>机器初筛 + 人工终审：</strong>平台使用敏感词规则对内容做初筛排序，所有内容仍由人工审核决定，不做机器自动放行；</li>
+        <li><strong>审核留痕：</strong>审核操作与理由记入审计日志，保证可追溯；</li>
+        <li><strong>审核时长：</strong>一般内容在 24 小时内完成审核；涉及紧急违法信息立即处置（见第六条）。审核人力与排班由运营主体保障。</li>
+      </ul>
+
+      <h2>六、举报与申诉</h2>
+      <h3>举报</h3>
+      <ul>
+        <li>入口：站内内容的「举报」按钮；无法使用按钮时可通过【联系邮箱】举报；</li>
+        <li>请提供：被举报内容链接或截图、违规类型、具体理由与必要证据；</li>
+        <li>处理时限：违法和不良信息 24 小时内受理并处置；紧急情形（危害人身安全、未成年人权益、重大违法线索）立即处置；复杂情形最长不超过 72 小时初判并告知进展；</li>
+        <li>处理结果将通过站内通知或您留下的联系方式告知；</li>
+        <li>对涉及违法犯罪的内容，我们保留向主管部门报告并配合调查的权利。</li>
+      </ul>
+      <h3>申诉</h3>
+      <ul>
+        <li>内容被处置或账号被限制的用户，可在收到通知后通过站内申诉入口或【联系邮箱】提出申诉；</li>
+        <li>请说明申诉理由并提供证明；我们在收到申诉后 7 个工作日内复核并答复；</li>
+        <li>申诉期间不停止对明显违法内容的处置；经复核确有错误的，我们及时恢复并致歉。</li>
+      </ul>
+
+      <h2>七、违规处置阶梯</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>情形</th><th>处置措施</th></tr></thead>
+          <tbody>
+            <tr><td>首次轻微违规（如内容不完整、表述失实）</td><td>驳回并说明理由，提醒修改后重新提交</td></tr>
+            <tr><td>一般违规（广告引流、侵权、不实非遗表述）</td><td>删除或隐藏内容，视情节限制发布 1–7 天</td></tr>
+            <tr><td>重复或严重违规（人身攻击、屡次侵权）</td><td>删除内容、限制功能或禁言 7–30 天</td></tr>
+            <tr><td>严重违法（色情、赌博诈骗、危害国家安全等）</td><td>永久封禁账号、删除内容，保存证据并依法报告主管部门</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>处置措施将结合主观恶意、影响范围、是否主动纠正等因素综合判断；对涉嫌犯罪的行为，我们依法配合司法机关调查。</p>
+
+      <h2>八、创作者与作品规范</h2>
+      <ul>
+        <li>创作者认证材料须真实，作品须为本人创作或已获授权；</li>
+        <li>作品描述应准确，不得夸大材质、工艺、产地或传承关系；</li>
+        <li>涉及商品与体验的内容不得作虚假宣传，不得使用"国家级""官方指定"等误导性表述；</li>
+        <li>违反本规范的，平台可撤销认证、下架作品并视情节处理。</li>
+      </ul>
+
+      <h2>九、未成年人保护</h2>
+      <ul>
+        <li>平台不主动面向未成年人提供专属服务；未成年人使用应在监护人同意和指导下进行；</li>
+        <li>禁止发布涉及未成年人隐私、诱导消费或线下见面的内容；</li>
+        <li>发现危害未成年人的内容，我们将立即处置并视情况报告主管部门；</li>
+        <li>监护人如需查询、更正或删除未成年人信息，可通过【联系邮箱】联系。</li>
+      </ul>
+
+      <h2>十、规则更新与解释</h2>
+      <p>我们将根据法律法规与社区运营情况更新本规范，更新内容在平台公示后生效。本规范由湾区非遗运营主体负责解释；与法律法规冲突的，以法律法规为准。</p>
+
+      <h2>十一、联系我们</h2>
+      <p>运营主体：【运营主体名称】 · 举报与申诉邮箱：【联系邮箱】 · 客服电话：【客服电话】</p>
+
+      <div class="doc-foot">
+        <p>运营主体：【运营主体名称】 · 注册地址：【注册地址】</p>
+        <p>ICP 备案号：【ICP备案号】 · 公安备案号：【公安备案号】 · 更新日期：2026 年 11 月 3 日</p>
+      </div>
+      <a class="back-home" href="../index.html">← 返回首页</a>
+    </main>
+  </div>
+</body>
+</html>

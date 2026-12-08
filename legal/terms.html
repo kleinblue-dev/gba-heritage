@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f4e4a">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="湾区非遗用户协议：账号规则、社区行为规范、内容审核、交易规则、知识产权与争议解决。">
+  <title>用户协议 · 湾区非遗</title>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{
+      --primary:#1f4e4a;--primary-deep:#163d39;--primary-mid:#2d665f;--primary-soft:#e4efeb;
+      --accent:#a0522d;--accent-deep:#7f3f23;--accent-soft:#f3e6dc;
+      --bg:#faf7f2;--card:#ffffff;--ink:#193431;--ink-soft:#344d49;
+      --muted:#7b8681;--line:#eee8df;
+      --shadow-md:0 9px 28px rgba(31,78,74,.075);--shadow-lg:0 20px 48px rgba(25,52,49,.14);
+      --radius-lg:22px;--radius-card:16px;
+      --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+      --font-display:"Songti SC","STSong","Noto Serif CJK SC","Songti TC",SimSun,serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{margin:0;min-height:100%;color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.78;
+      background-color:#e7e0d5;
+      background-image:radial-gradient(circle at 15% 12%,rgba(31,78,74,.12),transparent 30%),radial-gradient(circle at 86% 85%,rgba(160,82,45,.10),transparent 28%),linear-gradient(145deg,#eee8de 0%,#e3dbd0 100%);
+      background-attachment:fixed;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    a{color:var(--primary-mid)}
+    a:hover{color:var(--accent-deep)}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .skip-link{position:absolute;left:-9999px;top:0;padding:10px 16px;background:var(--primary);color:#fff;z-index:9;text-decoration:none}
+    .skip-link:focus{left:12px;top:12px}
+    .wrap{max-width:840px;margin:0 auto;padding:28px 20px 56px}
+    .doc-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--primary-deep)}
+    .brand__mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-family:var(--font-display);font-size:20px;box-shadow:var(--shadow-md)}
+    .brand__name{display:flex;flex-direction:column;font-family:var(--font-display);font-size:17px;letter-spacing:.08em}
+    .brand__sub{font-family:var(--font-sans);font-size:9px;letter-spacing:.18em;color:var(--muted);margin-top:1px}
+    .doc-nav{display:flex;flex-wrap:wrap;gap:6px}
+    .doc-nav a{padding:7px 12px;border-radius:999px;font-size:13px;color:var(--ink-soft);text-decoration:none;border:1px solid transparent}
+    .doc-nav a:hover{background:var(--primary-soft);color:var(--primary-deep)}
+    .doc-nav a[aria-current="page"]{background:var(--primary);color:#fff}
+    .doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:clamp(22px,5vw,48px)}
+    .eyebrow{margin:0 0 6px;font-size:11px;letter-spacing:.22em;color:var(--accent)}
+    h1{margin:0 0 10px;font-family:var(--font-display);font-size:clamp(26px,4.6vw,36px);line-height:1.3;color:var(--primary-deep);letter-spacing:.03em}
+    .meta{margin:0;color:var(--muted);font-size:13px}
+    .notice{margin:22px 0 4px;padding:13px 15px;border-radius:var(--radius-card);background:var(--accent-soft);border:1px solid rgba(160,82,45,.22);color:var(--accent-deep);font-size:13px;line-height:1.7}
+    h2{margin:34px 0 10px;font-family:var(--font-display);font-size:19px;color:var(--primary);letter-spacing:.02em}
+    h3{margin:20px 0 6px;font-size:15px;color:var(--ink)}
+    p{margin:0 0 10px}
+    ul{margin:0 0 12px;padding-left:1.25em}
+    li{margin:0 0 6px}
+    li::marker{color:var(--accent)}
+    .table-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:var(--radius-card)}
+    table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;line-height:1.6}
+    th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:var(--bg);color:var(--primary-deep);font-weight:600;white-space:nowrap}
+    tr:last-child td{border-bottom:0}
+    .doc-foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    .doc-foot p{margin:0 0 6px}
+    .back-home{display:inline-flex;align-items:center;gap:6px;margin-top:24px;padding:10px 18px;border-radius:999px;background:var(--primary);color:#fff;text-decoration:none;font-size:14px;box-shadow:var(--shadow-md)}
+    .back-home:hover{background:var(--primary-deep);color:#fff}
+    @media (max-width:560px){.wrap{padding:18px 12px 40px}.doc{padding:22px 16px;border-radius:18px}.doc-head{gap:10px}.brand__name{font-size:16px}}
+    @media print{body{background:#fff}.doc{box-shadow:none;border:0;padding:0}.doc-nav,.back-home,.skip-link{display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="wrap">
+    <header class="doc-head">
+      <a class="brand" href="../index.html" aria-label="湾区非遗首页">
+        <span class="brand__mark" aria-hidden="true">湾</span>
+        <span class="brand__name">湾区非遗<span class="brand__sub">GREATER BAY AREA · HERITAGE</span></span>
+      </a>
+      <nav class="doc-nav" aria-label="法律文档">
+        <a href="./privacy.html">隐私政策</a>
+        <a href="./terms.html" aria-current="page">用户协议</a>
+        <a href="./community.html">社区规范</a>
+      </nav>
+    </header>
+
+    <main id="main" class="doc">
+      <p class="eyebrow">LEGAL · TERMS</p>
+      <h1>用户协议</h1>
+      <p class="meta">生效日期：2026 年 11 月 3 日 · 最近更新：2026 年 11 月 3 日 · 版本：v1.0（适用于湾区非遗 v4.0）</p>
+
+      <div class="notice" role="note">
+        <strong>上线前必填：</strong>本协议中的【运营主体名称】【注册地址】【联系邮箱】【争议解决地】等占位符，须由运营主体在正式发布前补充并经法务复核；本版交易、支付与短信等能力为适配器预留，真实交易上线前须另行公示交易规则。
+      </div>
+
+      <h2>一、协议范围与接受</h2>
+      <p>本协议是您与湾区非遗平台运营主体【运营主体名称】（以下称"我们"）之间关于使用本平台服务的约定。您勾选同意、注册账号或以其他方式使用本平台服务，即表示您已阅读并同意本协议及《隐私政策》《社区规范》。</p>
+      <p>本平台可能包含由第三方提供的服务或链接，该等第三方服务适用其自身的协议与规则。</p>
+
+      <h2>二、定义</h2>
+      <ul>
+        <li>"本平台"：湾区非遗网站、微信内 H5 页面及我们不时提供的相关服务；</li>
+        <li>"用户"：注册或使用本平台服务的自然人；</li>
+        <li>"创作者"：经本平台审核认证、可发布作品与参与展示的用户；</li>
+        <li>"用户内容"：用户在本平台发布的文字、图片、评论、作品、资料等信息。</li>
+      </ul>
+
+      <h2>三、账号注册与安全</h2>
+      <ul>
+        <li>您应使用真实、有效的手机号或微信授权注册，并保证信息真实、准确；</li>
+        <li>申请创作者认证时，您应按要求提交真实信息；本平台当前版本对实名信息仅为演示核验，未接入权威实名核验服务，正式核验上线前不构成官方认证；</li>
+        <li>账号仅限本人使用，不得出借、转让、出租或买卖；</li>
+        <li>您应妥善保管账号与验证码，因您自身原因造成的损失由您承担；发现账号异常应立即通知我们；</li>
+        <li>您可随时申请注销账号，具体规则见《隐私政策》。</li>
+      </ul>
+
+      <h2>四、平台服务</h2>
+      <ul>
+        <li><strong>浏览与检索：</strong>浏览非遗项目、城市地图、材料包与体验信息；</li>
+        <li><strong>社区：</strong>发布帖子、评论、点赞、举报，内容实行先审后发；</li>
+        <li><strong>创作者中心：</strong>申请认证、发布作品、查看审核结果与理由；</li>
+        <li><strong>体验预约：</strong>选择场次、提交预约、查看与取消预约；</li>
+        <li><strong>材料包与订单：</strong>加入采购车、创建订单、查看订单状态；</li>
+        <li><strong>治理与申诉：</strong>举报违规内容、对处置结果提出申诉。</li>
+      </ul>
+      <p>我们可能根据运营需要调整、暂停或终止部分服务，并将提前以公告等合理方式告知；因不可抗力、第三方服务中断或系统维护导致的服务中断，我们将尽力减少影响。</p>
+
+      <h2>五、用户行为规范</h2>
+      <p>您应遵守法律法规及《社区规范》，不得利用本平台实施或协助实施下列行为：</p>
+      <ul>
+        <li>发布违反宪法、法律法规或危害国家安全、社会稳定的内容；</li>
+        <li>发布淫秽、色情、赌博、暴力、恐怖、邪教或教唆犯罪的内容；</li>
+        <li>侵犯他人知识产权、隐私权、名誉权、肖像权或其他合法权益；</li>
+        <li>发布虚假信息、诈骗信息、广告引流、刷量、恶意营销；</li>
+        <li>冒用他人身份、虚构非遗传承人或官方背书；</li>
+        <li>攻击、破解、干扰本平台系统，或非法获取、使用他人数据；</li>
+        <li>其他违反法律法规、公序良俗或本平台规则的行为。</li>
+      </ul>
+
+      <h2>六、用户内容与授权</h2>
+      <ul>
+        <li>您对自己发布的用户内容保留著作权；您保证对内容拥有合法权利或已获得充分授权；</li>
+        <li>为向您及公众提供服务，您授予我们一项非独占、可转授权、免许可费的权利，在提供本平台服务所必需的范围内存储、复制、展示、传播、审核与处理您的用户内容；该授权不改变内容权属，也不用于与平台服务无关的商业用途；</li>
+        <li>您同意我们为内容治理、安全与合规目的保存必要的审核与处置记录；</li>
+        <li>如您认为平台内容侵犯您的权利，可通过【联系邮箱】提交权属证明与具体链接，我们将依法处理。</li>
+      </ul>
+
+      <h2>七、内容审核与处置</h2>
+      <p>本平台对社区内容实行"先审后发"：内容提交后进入待审核状态，仅作者本人可见；审核通过后公开，未通过时向作者展示理由。我们使用敏感词规则进行初筛排序，最终由人工审核决定。对违规内容，我们有权采取删除、隐藏、限制展示、禁言、封禁账号等措施，并保留依法向主管部门报告的权利。您对处置结果有异议的，可依《社区规范》提出申诉。</p>
+
+      <h2>八、创作者认证与非遗表述</h2>
+      <ul>
+        <li>创作者提交的认证材料应真实、完整，不得冒用他人作品或资质；</li>
+        <li>平台不对非遗项目、传承人身份、名录级别作官方认定；相关表述应以官方公开资料为准，不得虚构"国家级／省级传承人"身份或官方背书；</li>
+        <li>如发现认证信息失实或内容违规，我们有权撤销认证、下架作品并视情节处理；</li>
+        <li>创作者应尊重非遗项目所在社区与传承人群体的权益，不得歪曲、贬损或不当商业利用。</li>
+      </ul>
+
+      <h2>九、交易规则</h2>
+      <ul>
+        <li>材料包、体验等商品与服务的价格、库存、场次以服务端展示与订单确认为准；</li>
+        <li>订单金额以服务端计算结果为准，任何前端展示差异不构成价格承诺；</li>
+        <li>当支付功能启用时，支付由第三方支付机构提供，退款、售后与争议按本平台公示的规则处理；</li>
+        <li><strong>本版边界：</strong>当前版本未接入真实支付与物流，相关订单与支付流程为演示／联调用途，不产生真实交易；正式交易上线前，我们将另行公示交易规则与售后政策。</li>
+      </ul>
+
+      <h2>十、知识产权</h2>
+      <p>本平台的界面设计、程序代码、文字编排及我们提供的图片、资料等，其知识产权归我们或相应权利人所有。未经许可，任何人不得复制、传播、改编或用于商业目的。第三方素材（含开源素材、授权图库）按其许可协议使用并标注来源，详见平台"资料与图片来源"说明及《社区规范》"非遗表述与图片版权边界"。</p>
+
+      <h2>十一、隐私保护</h2>
+      <p>我们依据《隐私政策》处理您的个人信息。请您同时阅读《隐私政策》，了解我们收集的信息范围、用途、保留期限及您的权利。</p>
+
+      <h2>十二、未成年人</h2>
+      <p>若您为未成年人，应在监护人同意和指导下使用本平台；监护人应对未成年人的使用行为进行监督。我们依法保护未成年人个人信息，发现违规内容将及时处置。</p>
+
+      <h2>十三、免责与责任限制</h2>
+      <ul>
+        <li>因不可抗力、网络故障、第三方服务中断、黑客攻击等非我们可控原因造成的损失，我们在法律允许范围内不承担责任，但将尽力恢复服务；</li>
+        <li>用户因违反本协议或法律法规造成的后果由用户自行承担；因此给我们或第三方造成损失的，应依法赔偿；</li>
+        <li>本平台展示的第三方链接、外链商品或服务由其提供者负责，我们不承担相应责任；</li>
+        <li>法律不允许排除或限制的责任，不受本条限制。</li>
+      </ul>
+
+      <h2>十四、协议变更与终止</h2>
+      <p>我们可能根据法律法规或运营需要修订本协议，修订后的协议将在平台公示，重大变更将以显著方式提示。您不同意变更的，应停止使用服务；继续使用视为接受变更。您违反本协议或法律法规时，我们有权暂停或终止向您提供服务。</p>
+
+      <h2>十五、法律适用与争议解决</h2>
+      <p>本协议适用中华人民共和国大陆地区法律。因本协议产生的争议，双方应友好协商解决；协商不成的，任一方可向【争议解决地】有管辖权的人民法院提起诉讼。</p>
+
+      <h2>十六、联系我们</h2>
+      <p>运营主体：【运营主体名称】</p>
+      <p>联系邮箱：【联系邮箱】 · 客服电话：【客服电话】</p>
+
+      <div class="doc-foot">
+        <p>运营主体：【运营主体名称】 · 注册地址：【注册地址】</p>
+        <p>ICP 备案号：【ICP备案号】 · 公安备案号：【公安备案号】 · 更新日期：2026 年 11 月 3 日</p>
+      </div>
+      <a class="back-home" href="../index.html">← 返回首页</a>
+    </main>
+  </div>
+</body>
+</html>
