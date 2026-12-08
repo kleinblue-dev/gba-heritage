@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4e4a">
+  <meta name="description" content="湾区非遗：粤港澳大湾区非遗 PC / H5 双端文化平台。地图探索、项目与传承人、体验预约、材料包下单与溯源、社区审核、创作者中心与运营看板。">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="湾区非遗">
+  <meta name="x5-fullscreen" content="true">
+  <meta name="x5-page-mode" content="app">
+  <meta property="og:title" content="湾区非遗 · 大湾区非遗文化平台">
+  <meta property="og:description" content="逛地图、检索非遗、找材料包、预约一场周末手作，把岭南手艺带回日常。">
+  <meta property="og:site_name" content="湾区非遗">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/images/lion-street.webp">
+  <title>湾区非遗 · 让岭南手艺被更多人看见</title>
+  <!-- 服务端 CSP 为 script-src 'self'：页面内唯一的内联脚本已外移到 boot-inline.js。 -->
+  <!-- API 模式下服务端会先注入 window.__GBA_API_MODE__ / bootstrap.js / api-client.js，此处不要硬编码依赖顺序。 -->
+  <script src="./boot-inline.js?v=5.1.0" data-manifest="./manifest.json"></script>
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css?v=5.1.0">
+  <script src="./geo-data.js?v=5.1.0" defer></script>
+  <script src="./data.lite.js?v=5.1.0" defer></script>
+  <script src="./app.js?v=5.1.0" defer fetchpriority="high"></script>
+</head>
+<body>
+  <div class="boot-screen" id="bootScreen" role="status" aria-live="polite">
+    <div class="boot-screen__mark" aria-hidden="true">湾</div>
+    <p class="boot-screen__eyebrow">GREATER BAY AREA · HERITAGE</p>
+    <p class="boot-screen__title">湾区非遗</p>
+    <p class="boot-screen__note">客户演示 · 正在布展</p>
+    <span class="boot-screen__bar" aria-hidden="true"></span>
+  </div>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="M3.5 10.8 12 3.5l8.5 7.3"></path>
+      <path d="M5.5 9.5V20h4.4v-5.6h4.2V20h4.4V9.5"></path>
+    </symbol>
+    <symbol id="icon-community" viewBox="0 0 24 24">
+      <path d="M20.5 14.8a4 4 0 0 1-4 3.9H8.4L3.5 21.5V7.2a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4z"></path>
+      <path d="M8 8.4h8M8 12h5.2"></path>
+    </symbol>
+    <symbol id="icon-shop" viewBox="0 0 24 24">
+      <path d="M4.4 7.8h15.2L18.4 20H5.6L4.4 7.8Z"></path>
+      <path d="M8.8 9.4V6.7a3.2 3.2 0 0 1 6.4 0v2.7"></path>
+      <path d="M9.1 13.4h5.8"></path>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8.2" r="3.7"></circle>
+      <path d="M4.7 20.5c.7-3.7 3.5-5.6 7.3-5.6s6.6 1.9 7.3 5.6"></path>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20.4 5.7a5 5 0 0 0-7.1 0L12 7l-1.3-1.3a5 5 0 0 0-7.1 7.1L12 21l8.4-8.2a5 5 0 0 0 0-7.1Z"></path>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24">
+      <path d="M12 3.2c.5 3.7 2.1 5.3 5.8 5.8-3.7.5-5.3 2.1-5.8 5.8-.5-3.7-2.1-5.3-5.8-5.8 3.7-.5 5.3-2.1 5.8-5.8Z"></path>
+      <path d="M18.8 14.7c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5Z"></path>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"></path>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"></path>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5"></path>
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+      <path d="m14.5 5-7 7 7 7"></path>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="m5 9 7 7 7-7"></path>
+    </symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24">
+      <rect x="3.2" y="4.5" width="17.6" height="15" rx="2.4"></rect>
+      <circle cx="8.3" cy="9.5" r="1.6"></circle>
+      <path d="m4.5 17 4.6-4.7 3.2 3 2.4-2.2 4.8 4.4"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m4.5 12.5 4.8 4.7L19.7 6.8"></path>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5"></circle>
+      <path d="m16 16 4 4"></path>
+    </symbol>
+    <symbol id="icon-cart" viewBox="0 0 24 24">
+      <path d="M4.5 8.5h15l-1.2 10.2a2 2 0 0 1-2 1.8H7.7a2 2 0 0 1-2-1.8L4.5 8.5Z"></path>
+      <path d="M9 9V6.7a3 3 0 0 1 6 0V9"></path>
+    </symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14"></path>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="m12 3.6 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3.6Z"></path>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="4" y="5.5" width="16" height="14" rx="2"></rect>
+      <path d="M8 3.5v4M16 3.5v4M4 10h16"></path>
+    </symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24">
+      <circle cx="18" cy="5" r="2.5"></circle>
+      <circle cx="6" cy="12" r="2.5"></circle>
+      <circle cx="18" cy="19" r="2.5"></circle>
+      <path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"></path>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-2.27 2.27-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21h-3.2v-.64A1.7 1.7 0 0 0 10.34 18.8a1.7 1.7 0 0 0-1.87.34l-.06.06-2.27-2.27.06-.06A1.7 1.7 0 0 0 6.54 15a1.7 1.7 0 0 0-1.56-1.03H4.3v-3.2h.68A1.7 1.7 0 0 0 6.54 9.2a1.7 1.7 0 0 0-.34-1.87l-.06-.06 2.27-2.27.06.06A1.7 1.7 0 0 0 10.34 5.4 1.7 1.7 0 0 0 11.37 3.84V3.2h3.2v.64a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06 2.27 2.27-.06.06A1.7 1.7 0 0 0 19.4 9.2a1.7 1.7 0 0 0 1.56 1.03h.64v3.2h-.64A1.7 1.7 0 0 0 19.4 15Z"></path>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M5 7h14M9 7V4.8h6V7M7 7l.8 12.2h8.4L17 7M10 11v4.8M14 11v4.8"></path>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3.2 20 6v5.7c0 4.7-3.4 7.5-8 9.3-4.6-1.8-8-4.6-8-9.3V6l8-2.8Z"></path>
+      <path d="m8.8 11.8 2.2 2.2 4.5-4.7"></path>
+    </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24">
+      <path d="M13.5 4.5h6v6M19 5l-8.3 8.3"></path>
+      <path d="M18.8 14.5v4.1a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 18.6V6.6A1.4 1.4 0 0 1 5.4 5.2h4.2"></path>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M12 21s6.4-5.8 6.4-11.2A6.4 6.4 0 0 0 5.6 9.8C5.6 15.2 12 21 12 21Z"></path>
+      <circle cx="12" cy="9.7" r="2.2"></circle>
+    </symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4.5M7.5 9 12 4.5 16.5 9"></path>
+      <path d="M5 15.5v3A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-3"></path>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 1 0-2.3 6.7"></path>
+      <path d="M20 4.5V11h-6.3"></path>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <path d="m21 3.5-7.2 17-3.1-6.7-6.7-3.1 17-7.2Z"></path>
+      <path d="m10.7 13.8 4.8-4.8"></path>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <rect x="6" y="2.8" width="12" height="18.4" rx="3"></rect>
+      <path d="M10.3 5.5h3.4M10.5 18.6h3"></path>
+    </symbol>
+    <symbol id="icon-wechat" viewBox="0 0 24 24">
+      <path d="M10.4 4.2c-4.2 0-7.4 2.7-7.4 6 0 1.9 1.1 3.6 2.9 4.7l-.7 2.5 2.8-1.4c.8.2 1.6.3 2.4.3 4.2 0 7.4-2.7 7.4-6s-3.2-6.1-7.4-6.1Z"></path>
+      <path d="M14.8 10.8c3.4 0 6.1 2.2 6.1 4.9 0 1.5-.8 2.9-2 3.9l.5 2-2.2-1.1c-.7.2-1.5.3-2.3.3-3.4 0-6.1-2.2-6.1-4.9 0-.2 0-.3.1-.5"></path>
+      <path d="M7.9 9h.1M12.6 9h.1"></path>
+    </symbol>
+    <symbol id="icon-verified" viewBox="0 0 24 24">
+      <path d="m12 2.8 2.5 1.8 3.1-.1.9 3 2.4 2-1 3 .1 3.1-2.9.9-2 2.4-3-1-3 1-2-2.4-2.9-.9.1-3.1-1-3 2.4-2 .9-3 3.1.1L12 2.8Z"></path>
+      <path d="m8.6 12.2 2.1 2.1 4.7-4.8"></path>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6"></circle>
+      <path d="M12 7.2v5.1l3.2 2"></path>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="4.8" y="10.3" width="14.4" height="10.3" rx="2.4"></rect>
+      <path d="M8.2 10.3V7.7a3.8 3.8 0 0 1 7.6 0v2.6"></path>
+      <path d="M12 14.2v2.7"></path>
+    </symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24">
+      <path d="M14.5 4.5H6.8A1.8 1.8 0 0 0 5 6.3v11.4a1.8 1.8 0 0 0 1.8 1.8h7.7"></path>
+      <path d="M16.5 8.2 20.3 12l-3.8 3.8M14 12h6"></path>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="m4.5 19.5 1-4.4L16.2 4.4a2.1 2.1 0 0 1 3 0l.4.4a2.1 2.1 0 0 1 0 3L8.9 18.5l-4.4 1Z"></path>
+      <path d="m14.7 6 3.3 3.3"></path>
+    </symbol>
+    <symbol id="icon-image-badge" viewBox="0 0 24 24">
+      <rect x="3.3" y="4.5" width="17.4" height="15" rx="2.4"></rect>
+      <circle cx="8.3" cy="9.5" r="1.5"></circle>
+      <path d="m4.5 17 4.6-4.7 3.2 3 2.4-2.2 4.8 4.4"></path>
+    </symbol>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <a class="skip-link" href="#appMain">跳到主要内容</a>
+
+    <div class="public-demo-banner" id="publicDemoBanner" role="status" hidden>
+      <span class="public-demo-banner-text">公网演示版 · 不收集手机号 · 上传与审核已关闭 · 数据每日重置</span>
+      <button class="public-demo-banner-close" type="button" data-dismiss-public-demo aria-label="关闭公网演示提示">知道了</button>
+    </div>
+
+    <header class="app-header" id="appHeader">
+      <div class="header-main">
+        <button class="icon-button header-back" id="headerBack" type="button" aria-label="返回上一页" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+        </button>
+        <div class="brand-mark" id="brandMark" aria-hidden="true">
+          <span>湾</span>
+          <i></i>
+        </div>
+        <div class="header-copy">
+          <p class="header-kicker" id="headerKicker">GREATER BAY AREA · HERITAGE</p>
+          <h1 class="header-title" id="headerTitle">湾区非遗</h1>
+          <p class="header-subtitle" id="headerSubtitle">让岭南手艺，被更多人看见</p>
+        </div>
+      </div>
+      <nav class="desktop-nav" id="desktopNav" aria-label="桌面主导航">
+        <a class="desktop-nav-item is-active" href="#/home" data-route="home" aria-current="page">首页</a>
+        <a class="desktop-nav-item" href="#/community" data-route="community">社区</a>
+        <a class="desktop-nav-item" href="#/mall" data-route="mall">商城</a>
+        <a class="desktop-nav-item" href="#/profile" data-route="profile">我的</a>
+        <a class="desktop-nav-item desktop-nav-item--creator" href="#/creator" data-route="creator">创作者</a>
+      </nav>
+      <div class="header-seal" id="headerSeal" aria-hidden="true">
+        <span>岭南</span>
+        <span>手作</span>
+      </div>
+      <div class="header-glow" aria-hidden="true"></div>
+    </header>
+
+    <main class="app-main" id="appMain" tabindex="-1">
+      <!-- 首页 -->
+      <section class="page" id="page-home" data-page="home" aria-labelledby="headerTitle">
+        <div class="page-content home-content">
+          <button class="global-search-trigger" type="button" data-open-search data-search-filter="all">
+            <span class="global-search-icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-search"></use></svg>
+            </span>
+            <span class="global-search-copy">
+              <strong>搜一座城、一门手艺</strong>
+              <small>非遗项目 · 材料包 · 周末体验 · 社区</small>
+            </span>
+            <span class="global-search-action">检索</span>
+          </button>
+
+          <section class="map-section" aria-labelledby="mapSectionTitle">
+            <div class="section-heading map-heading">
+              <div class="map-heading-copy">
+                <p class="eyebrow">EXPLORE THE BAY · ILLUSTRATED MAP</p>
+                <h2 id="mapSectionTitle">湾区非遗漫游图</h2>
+                <p class="map-subtitle">十一座城，一湾相承</p>
+              </div>
+              <span class="map-edition">MAP 01</span>
+            </div>
+
+            <div class="map-card">
+              <div class="map-tabs" role="tablist" aria-label="地图图层">
+                <button class="map-tab is-active" type="button" data-map-layer="city" role="tab" aria-selected="true">城市</button>
+                <button class="map-tab" type="button" data-map-layer="projects" role="tab" aria-selected="false">项目</button>
+                <button class="map-tab" type="button" data-map-layer="experiences" role="tab" aria-selected="false">体验</button>
+                <button class="map-tab" type="button" data-map-layer="creators" role="tab" aria-selected="false">创作者</button>
+              </div>
+              <div class="map-categories" id="mapCategories" role="group" aria-label="按类别筛选非遗项目" hidden></div>
+              <div class="map-stage">
+                <div class="map-canvas" id="heritageMap" role="group" tabindex="0" aria-describedby="mapHintText" aria-label="粤港澳大湾区非遗漫游图。可用方向键平移、加减号缩放、0 复位；共有广州、深圳、佛山、东莞、珠海、中山、江门、惠州、肇庆、香港、澳门十一座城市，可点击城市标记或使用下方城市按钮切换。"></div>
+                <p class="map-hint" data-map-hint id="mapHintText">
+                  <span>拖动地图 · 滚轮/双指缩放</span>
+                  <button class="map-hint-close" type="button" data-map-hint-close aria-label="关闭地图操作提示">×</button>
+                </p>
+                <span class="map-badge" id="mapLayerBadge"><i aria-hidden="true"></i>大湾区 · 非遗项目</span>
+                <div class="map-zoom-controls" aria-label="地图缩放">
+                  <button type="button" data-map-zoom-in aria-label="放大地图">+</button>
+                  <button type="button" data-map-zoom-out aria-label="缩小地图">−</button>
+                  <button type="button" data-map-zoom-reset aria-label="复位地图到全图">⟲</button>
+                  <span class="map-scale" data-map-scale aria-label="当前缩放级别">1.0×</span>
+                </div>
+                <button class="map-locate-btn" type="button" data-map-locate aria-label="定位我的位置，计算体验距离">
+                  <svg class="icon icon--small" aria-hidden="true"><use href="#icon-pin"></use></svg>
+                  <span>定位</span>
+                </button>
+                <div class="map-scalebar" data-map-scalebar aria-hidden="true">
+                  <span class="map-scalebar-bar" data-map-scalebar-bar></span>
+                  <span class="map-scalebar-label" data-map-scalebar-label>100 km</span>
+                </div>
+<p class="sr-only" id="mapLive" data-map-live role="status" aria-live="polite"></p>
+              </div>
+              <p class="map-attribution" data-map-attribution>边界：阿里云 DataV.GeoAtlas（简化）· 仅供参考，不作为法定依据</p>
+              <div class="map-selection" aria-live="polite">
+                <span class="selection-index" id="mapSelectedIndex">01</span>
+                <div class="selection-copy">
+                  <span class="selection-kicker">当前城市 · <em id="mapSelectedEn">FOSHAN</em></span>
+                  <div class="selection-line">
+                    <strong id="mapSelectedName">佛山</strong>
+                    <span id="mapSelectedMeta">非遗项目</span>
+                  </div>
+                  <span class="selection-tagline" id="mapSelectedTagline">狮鼓声里，陶火不熄</span>
+                  <span class="selection-coords" data-map-coords aria-label="城市真实经纬度"></span>
+                </div>
+                <button class="text-link" id="viewRegionBtn" type="button">
+                  查看项目
+                  <svg class="icon icon--small" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+                </button>
+              </div>
+              <div class="region-chips" id="regionChips" role="group" aria-label="选择大湾区城市"></div>
+            </div>
+          </section>
+
+          <section class="region-projects" id="regionProjects" aria-labelledby="regionTitle">
+            <div class="section-heading section-heading--compact">
+              <div>
+                <p class="eyebrow">LOCAL CRAFT</p>
+                <h2 id="regionTitle"><span id="regionName">佛山</span>非遗</h2>
+              </div>
+              <span class="count-pill" id="regionCount">非遗项目</span>
+            </div>
+            <p class="region-tagline" id="regionTagline">狮鼓声里，陶火不熄</p>
+            <div class="project-list" id="regionProjectList"></div>
+          </section>
+
+          <section class="experience-section" id="experienceSection" aria-labelledby="experienceTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">WEEKEND WORKSHOP</p>
+                <h2 id="experienceTitle">周末上手</h2>
+              </div>
+              <span class="section-note">4 场体验 · 可预约</span>
+            </div>
+            <p class="experience-lead">不只看，坐下来做一件。由湾区创作者带领的线下小课。</p>
+            <div class="experience-filters" id="experienceFilters" role="group" aria-label="按兴趣和距离筛选体验"></div>
+            <div class="experience-list" id="experienceList"></div>
+          </section>
+
+          <section class="latest-section" aria-labelledby="latestTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">FRESH FROM THE WORKSHOP</p>
+                <h2 id="latestTitle">最新作品</h2>
+              </div>
+              <span class="slide-hint">左右滑动 <i aria-hidden="true">→</i></span>
+            </div>
+            <div class="latest-scroller" id="latestScroller" tabindex="0" aria-label="最新作品横向列表，可左右滑动"></div>
+          </section>
+
+          <footer class="home-footnote">
+            <span class="footnote-line" aria-hidden="true"></span>
+            <p>一湾珠水，十一座城。手艺的下一页，正在被年轻人写。</p>
+            <span class="footnote-characters" aria-hidden="true">湾 · 手 · 作</span>
+            <button class="source-link" type="button" data-open-sources>资料与图片来源</button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 全站检索 -->
+      <section class="page search-page" id="page-search" data-page="search" aria-labelledby="headerTitle">
+        <div class="page-content search-content" id="searchContent"></div>
+      </section>
+
+      <!-- 社区 -->
+      <section class="page" id="page-community" data-page="community" aria-labelledby="headerTitle">
+        <div class="page-content community-content">
+          <div class="community-banner">
+            <div class="community-banner-copy">
+              <p class="eyebrow eyebrow--light">CRAFT IN REAL LIFE</p>
+              <h2>手艺人的日常<br><em>也值得被看见</em></h2>
+              <p>记录一次练习，分享一件不完美的小作品。</p>
+            </div>
+            <div class="community-avatars" id="communityAvatars" aria-hidden="true"></div>
+            <div class="banner-orbit" aria-hidden="true"></div>
+          </div>
+
+          <div class="feed-heading">
+            <div>
+              <p class="eyebrow">湾区手艺现场</p>
+              <h2>社区动态</h2>
+            </div>
+            <span class="count-pill" id="communityCount">5 条</span>
+          </div>
+          <div class="feed-toolbar">
+            <div class="feed-filters" id="communityFilters" role="group" aria-label="筛选社区动态"></div>
+            <button class="feed-creator-entry" type="button" data-route="creator">
+              创作者通道
+              <svg class="icon icon--small" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </button>
+          </div>
+          <div class="community-feed" id="communityFeed" aria-live="polite"></div>
+          <div class="feed-end">
+            <span aria-hidden="true">·</span>
+            <p>这里的每一条分享，都来自热爱</p>
+            <span aria-hidden="true">·</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 商城 -->
+      <section class="page" id="page-mall" data-page="mall" aria-labelledby="headerTitle">
+        <div class="page-content mall-content">
+          <div class="mall-hero">
+            <div class="mall-hero-copy">
+              <p class="eyebrow eyebrow--light">MAKE IT YOURSELF</p>
+              <h2>把非遗<br><em>带回家</em></h2>
+              <p>从一份材料包开始，亲手触碰岭南手艺。</p>
+            </div>
+            <div class="mall-emblem" aria-hidden="true">
+              <span>材</span>
+              <span>料</span>
+              <span>包</span>
+            </div>
+            <div class="mall-arc" aria-hidden="true"></div>
+          </div>
+
+          <button class="mall-search-trigger" type="button" data-open-search data-search-filter="products">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <span>搜材料包：醒狮、广绣、香事、鱼灯……</span>
+            <span class="mall-search-action">搜索</span>
+          </button>
+
+          <div class="shop-disclaimer">
+            <span class="disclaimer-icon" aria-hidden="true">i</span>
+            <p>「加入采购车」只生成本地采购清单；下单与支付请前往 <strong>1688</strong> 完成，本站不参与交易。</p>
+          </div>
+
+          <div class="section-heading section-heading--compact shop-heading">
+            <div>
+              <p class="eyebrow">CURATED MATERIAL KITS</p>
+              <h2>手作材料包</h2>
+            </div>
+            <span class="section-note" id="mallProductCount">7 件好物</span>
+          </div>
+
+          <div class="shop-toolbar">
+            <div class="shop-filters" id="mallFilters" role="group" aria-label="按难度筛选材料包"></div>
+            <button class="mall-cart-link" type="button" data-open-cart>
+              <svg class="icon" aria-hidden="true"><use href="#icon-cart"></use></svg>
+              <span>采购车</span>
+              <b class="cart-count-badge" id="mallCartCount">0</b>
+            </button>
+          </div>
+
+          <div class="product-list" id="productList" aria-live="polite"></div>
+
+          <div class="external-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+            <span>每个商品保留 1688 搜索入口；采购车不会生成真实订单。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 我的 -->
+      <section class="page" id="page-profile" data-page="profile" aria-labelledby="headerTitle">
+        <div class="page-content profile-content" id="profileContent"></div>
+      </section>
+
+      <!-- 登录 -->
+      <section class="page login-page" id="page-login" data-page="login" aria-labelledby="headerTitle">
+        <div class="page-content auth-content" id="loginContent"></div>
+      </section>
+
+      <!-- 创作者中心 -->
+      <section class="page creator-page" id="page-creator" data-page="creator" aria-labelledby="headerTitle">
+        <div class="page-content creator-content" id="creatorContent"></div>
+      </section>
+
+      <!-- 隐藏审核面板 -->
+      <section class="page audit-page" id="page-audit" data-page="audit" aria-labelledby="headerTitle">
+        <div class="page-content audit-content" id="auditContent"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" id="tabbar" aria-label="主导航">
+      <a class="tab-item is-active" href="#/home" data-route="home" aria-current="page">
+        <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg></span>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab-item" href="#/community" data-route="community">
+        <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#icon-community"></use></svg></span>
+        <span class="tab-label">社区</span>
+      </a>
+      <a class="tab-item" href="#/mall" data-route="mall">
+        <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shop"></use></svg></span>
+        <span class="tab-label">商城</span>
+      </a>
+      <a class="tab-item" href="#/profile" data-route="profile">
+        <span class="tab-icon"><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg></span>
+        <span class="tab-label">我的</span>
+      </a>
+    </nav>
+
+    <div class="floating-actions" id="communityFabs" hidden>
+      <button class="ai-fab" id="aiFab" type="button" aria-label="打开 AI 非遗小助手">
+        <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+        <span>AI 客服</span>
+      </button>
+      <button class="compose-fab" id="composeFab" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+        <span>发布体验</span>
+      </button>
+    </div>
+
+    <div class="mall-fab-wrap" id="mallFabs" hidden>
+      <button class="cart-fab" id="mallCartFab" type="button" data-open-cart aria-label="打开采购车">
+        <svg class="icon" aria-hidden="true"><use href="#icon-cart"></use></svg>
+        <b class="cart-count-badge" id="mallCartFabCount">0</b>
+      </button>
+    </div>
+
+    <div class="overlay-layer" id="sheetLayer" aria-hidden="true">
+      <div class="sheet-backdrop" data-sheet-close></div>
+      <section class="bottom-sheet" id="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <div>
+            <p class="sheet-eyebrow" id="sheetEyebrow">湾区非遗</p>
+            <h2 id="sheetTitle">详情</h2>
+          </div>
+          <button class="icon-button sheet-close" type="button" data-sheet-close aria-label="关闭">
+            <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+        <div class="sheet-body" id="sheetBody"></div>
+      </section>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <noscript>
+    <div class="noscript-warning">请开启 JavaScript 后再浏览「湾区非遗」演示。</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "name": "湾区非遗 · 大湾区非遗文化平台",
+  "version": "5.1.0",
+  "short_name": "湾区非遗",
+  "description": "可交互的粤港澳大湾区非遗文化演示平台：地图探索、全站检索、手作社区、材料包采购车、周末体验预约、创作者认证与内容审核。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#faf7f2",
+  "theme_color": "#1f4e4a",
+  "categories": ["culture", "education", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "湾区非遗地图",
+      "short_name": "地图",
+      "description": "探索十一座城的非遗项目",
+      "url": "./index.html#/home",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "发布手作体验",
+      "short_name": "社区",
+      "description": "去湾区手艺现场分享日常",
+      "url": "./index.html#/community",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "创作者中心",
+      "short_name": "创作",
+      "description": "申请认证并提交作品审核",
+      "url": "./index.html#/creator",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "非遗检索",
+      "short_name": "检索",
+      "description": "搜索项目、材料包、周末体验和社区",
+      "url": "./index.html#/search",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
